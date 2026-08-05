@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicação para Gestão de Tráfego - AJ Santos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul-principal: #1e3a5f;
+            --verde-dados: #10b981;
+            --cinza-light: #f8fafc;
+            --cinza-escuro: #334155;
+            --preto-texto: #0f172a;
+            --branco: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--preto-texto);
+            background: var(--cinza-light);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--branco);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            color: var(--azul-principal);
+            cursor: pointer;
+        }
+
+        nav a {
+            color: var(--cinza-escuro);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-left: 2rem;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--azul-principal) 0%, #2d5a8c 100%);
+            color: var(--branco);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* ===== SEÇÃO INFORMATIVA ===== */
+        .info-section {
+            background: var(--branco);
+            padding: 2.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .info-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--azul-principal);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-item h3 {
+            font-size: 1.1rem;
+            color: var(--azul-principal);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-item p {
+            color: var(--cinza-escuro);
+            font-size: 0.9rem;
+        }
+
+        /* ===== FORMULÁRIO ===== */
+        .form-container {
+            background: var(--branco);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .form-container h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--azul-principal);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-description {
+            color: var(--cinza-escuro);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--preto-texto);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.85rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--verde-dados);
+            background-color: rgba(16, 185, 129, 0.02);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== SEÇÃO DE CRITÉRIOS ===== */
+        .criteria-section {
+            background: #eff6ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+            margin-bottom: 2rem;
+        }
+
+        .criteria-section h3 {
+            color: #1e40af;
+            margin-bottom: 1rem;
+        }
+
+        .criteria-section p {
+            color: #1e3a8a;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .criteria-section strong {
+            color: #1e40af;
+        }
+
+        /* ===== SUBMIT BUTTON ===== */
+        .form-submit {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--azul-principal) 0%, var(--verde-dados) 100%);
+            color: var(--branco);
+            padding: 1.1rem 3rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(30, 58, 95, 0.3);
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 95, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: var(--branco);
+            margin: auto;
+            padding: 2.5rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            top: 50%;
+            left: 50%;
+            position: absolute;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translate(-50%, -60%); opacity: 0; }
+            to { transform: translate(-50%, -50%); opacity: 1; }
+        }
+
+        .modal h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--azul-principal);
+        }
+
+        .modal-approved {
+            border-left: 4px solid var(--verde-dados);
+        }
+
+        .modal-approved h2 {
+            color: var(--verde-dados);
+        }
+
+        .modal-denied {
+            border-left: 4px solid #f97316;
+        }
+
+        .modal-denied h2 {
+            color: #ea580c;
+        }
+
+        .modal-text {
+            color: var(--cinza-escuro);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .modal-button {
+            background: var(--verde-dados);
+            color: var(--branco);
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .modal-button:hover {
+            background: #059669;
+        }
+
+        .modal-button-secondary {
+            background: var(--cinza-light);
+            color: var(--azul-principal);
+            margin-top: 0.5rem;
+        }
+
+        .modal-button-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .close {
+            color: var(--cinza-escuro);
+            float: right;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: var(--preto-texto);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--preto-texto);
+            color: var(--branco);
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .info-section,
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            header {
+                padding: 0.8rem 1rem;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav a {
+                margin-left: 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="window.location.href='index.html'">AJ SANTOS</div>
+            <nav>
+                <a href="index.html">← Voltar para Hub</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Delegue sua gestão de tráfego pago</h1>
+        <p>
+            Sua agência especializada em "Lógica de Dados". 
+            Nós gerenciamos. Você colhe os resultados.
+        </p>
+    </section>
+
+    <!-- CONTEÚDO -->
+    <div class="container">
+        <!-- SEÇÃO INFORMATIVA -->
+        <div class="info-section">
+            <h2>O que nós fazemos</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-icon">📊</div>
+                    <h3>Análise Profunda</h3>
+                    <p>Auditoria completa de suas campanhas. Identificamos fugas e oportunidades.</p>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">🎯</div>
+                    <h3>Implementação</h3>
+                    <p>Estruturamos sua conta com base no método "Lógica de Dados".</p>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📈</div>
+                    <h3>Otimização Contínua</h3>
+                    <p>Testamos, ajustamos e escalamos para máxima rentabilidade.</p>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📋</div>
+                    <h3>Relatórios Mensais</h3>
+                    <p>Você sabe exatamente o que está acontecendo. Transparência total.</p>
+                </div>
+            </div>
+            <p style="color: var(--cinza-escuro); text-align: center; margin-top: 2rem; font-size: 0.95rem;">
+                <strong>Investimento mínimo:</strong> R$ 1.000/mês<br/>
+                <strong>Contrato:</strong> 3 meses (com opção de renovação mensal após)
+            </p>
+        </div>
+
+        <!-- CRITÉRIOS DE QUALIFICAÇÃO -->
+        <div class="criteria-section">
+            <h3>✓ Quem estamos procurando</h3>
+            <p>Para trabalhar com nossa agência, sua empresa deve atender aos critérios abaixo:</p>
+            <p>
+                <strong>Faturamento anual:</strong> R$ 25.000+ por mês<br/>
+                <strong>Orçamento em anúncios:</strong> Disponibilidade de investir R$ 1.000+/mês<br/>
+                <strong>Mentalidade:</strong> Busca por crescimento de longo prazo, não "milagres rápidos"
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.85rem;">
+                Se você não atender a esses critérios, nenhum problema! 
+                Considere nosso <strong><a href="curso.html" style="color: #3b82f6; text-decoration: none;">Curso (R$ 270)</a></strong> 
+                para aprender a implementar sozinho.
+            </p>
+        </div>
+
+        <!-- FORMULÁRIO -->
+        <div class="form-container">
+            <h2>Aplicação para Gestão</h2>
+            <p class="form-description">
+                Preencha o formulário abaixo. Nós avaliamos sua qualificação e entramos em contato 
+                com uma proposta personalizada em até 24h.
+            </p>
+
+            <form id="applicationForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Seu Nome <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">WhatsApp/Telefone <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Sua Empresa <span class="required">*</span></label>
+                        <input type="text" id="company" name="company" required>
+                    </div>
+                </div>
+
+                <!-- PERGUNTA 1: FATURAMENTO -->
+                <div class="form-group">
+                    <label for="revenue">Qual é o faturamento mensal da sua empresa? <span class="required">*</span></label>
+                    <select id="revenue" name="revenue" required onchange="updateQualification()">
+                        <option value="">— Selecione uma faixa —</option>
+                        <option value="0-10k">Até R$ 10 mil</option>
+                        <option value="10-25k">R$ 10 mil a R$ 25 mil</option>
+                        <option value="25-50k">R$ 25 mil a R$ 50 mil</option>
+                        <option value="50-100k">R$ 50 mil a R$ 100 mil</option>
+                        <option value="100k+">R$ 100 mil+</option>
+                    </select>
+                </div>
+
+                <!-- PERGUNTA 2: ORÇAMENTO -->
+                <div class="form-group">
+                    <label for="budget">Qual é seu orçamento disponível para anúncios/mês? <span class="required">*</span></label>
+                    <select id="budget" name="budget" required onchange="updateQualification()">
+                        <option value="">— Selecione uma faixa —</option>
+                        <option value="0-500">Até R$ 500</option>
+                        <option value="500-1k">R$ 500 a R$ 1 mil</option>
+                        <option value="1-2k">R$ 1 mil a R$ 2 mil</option>
+                        <option value="2-5k">R$ 2 mil a R$ 5 mil</option>
+                        <option value="5k+">R$ 5 mil+</option>
+                    </select>
+                </div>
+
+                <!-- PERGUNTA 3: NICHO -->
+                <div class="form-group">
+                    <label for="niche">Qual é seu nicho de atuação? <span class="required">*</span></label>
+                    <select id="niche" name="niche" required>
+                        <option value="">— Selecione —</option>
+                        <option value="ecommerce">E-commerce</option>
+                        <option value="saas">SaaS / Software</option>
+                        <option value="servicos">Serviços (Consultoria, Agência, etc)</option>
+                        <option value="educacao">Educação / Cursos</option>
+                        <option value="health">Saúde / Wellness</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+
+                <!-- PERGUNTA 4: EXPERIÊNCIA COM ANÚNCIOS -->
+                <div class="form-group">
+                    <label for="experience">Você já trabalha com anúncios pagos? <span class="required">*</span></label>
+                    <select id="experience" name="experience" required>
+                        <option value="">— Selecione —</option>
+                        <option value="nao">Não, é a primeira vez</option>
+                        <option value="pouco">Um pouco (gastei < R$ 1k)</option>
+                        <option value="experiencia">Tenho experiência (mas não está rentável)</option>
+                        <option value="escalando">Sim, e está funcionando (quero escalar)</option>
+                    </select>
+                </div>
+
+                <!-- PERGUNTA 5: EXPECTATIVA -->
+                <div class="form-group">
+                    <label for="expectation">Qual é sua principal expectativa? <span class="required">*</span></label>
+                    <textarea id="expectation" name="expectation" placeholder="Ex: Aumentar vendas em 50%, reduzir CAC, testar novos canais..." required></textarea>
+                </div>
+
+                <!-- PERGUNTA 6: INFORMAÇÃO ADICIONAL -->
+                <div class="form-group">
+                    <label for="additional">Algo mais que você gostaria que soubéssemos?</label>
+                    <textarea id="additional" name="additional" placeholder="Deixe em branco se não for necessário"></textarea>
+                </div>
+
+                <!-- BUTTON SUBMIT -->
+                <div class="form-submit">
+                    <button type="submit" class="submit-btn">Enviar Aplicação</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DE RESULTADO -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content" id="modalContent">
+            <!-- Conteúdo preenchido via JS -->
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 AJ Santos. Todos os direitos reservados.</p>
+        <p>Dúvidas? <a href="mailto:contato@ajsantos.com.br" style="color: var(--verde-dados);">Envie um email</a></p>
+    </footer>
+
+    <script>
+        // Armazenar dados de qualificação
+        let qualificationStatus = {
+            revenueOK: false,
+            budgetOK: false
+        };
+
+        function updateQualification() {
+            const revenue = document.getElementById('revenue').value;
+            const budget = document.getElementById('budget').value;
+
+            // Verificar se faturamento >= R$ 25k
+            qualificationStatus.revenueOK = ['25-50k', '50-100k', '100k+'].includes(revenue);
+
+            // Verificar se orçamento >= R$ 1k
+            qualificationStatus.budgetOK = ['1-2k', '2-5k', '5k+'].includes(budget);
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const company = document.getElementById('company').value;
+
+            // Validar qualificação
+            const isQualified = qualificationStatus.revenueOK && qualificationStatus.budgetOK;
+
+            // Mostrar modal apropriado
+            showResultModal(isQualified, name);
+
+            // Aqui você integraria com seu backend para salvar o lead
+            console.log({
+                name, email, phone, company,
+                isQualified,
+                formData: new FormData(event.target)
+            });
+        }
+
+        function showResultModal(isQualified, name) {
+            const modal = document.getElementById('resultModal');
+            const modalContent = document.getElementById('modalContent');
+
+            if (isQualified) {
+                // APROVADO
+                modalContent.innerHTML = `
+                    <span class="close" onclick="closeModal()">&times;</span>
+                    <div class="modal-approved">
+                        <div class="modal-icon">✓</div>
+                        <h2>Você foi aprovado!</h2>
+                        <p class="modal-text">
+                            Parabéns, ${name}! Você atende aos critérios para trabalhar com nossa agência.
+                        </p>
+                        <p class="modal-text">
+                            <strong>Próximo passo:</strong> Nossa equipe entrará em contato via WhatsApp nos próximos 30 minutos 
+                            para agendar uma chamada e apresentar a proposta customizada.
+                        </p>
+                        <p class="modal-text" style="font-size: 0.9rem; color: #059669;">
+                            Se preferir accelerar, <a href="https://wa.me/5511987654321?text=Oi%20AJ%2C%20acabei%20de%20aplicar%20e%20gostaria%20de%20conversar%20agora" 
+                            style="color: #059669; font-weight: 600; text-decoration: none;">clique aqui para enviar mensagem no WhatsApp</a>
+                        </p>
+                        <button class="modal-button" onclick="closeModal()">Fechar</button>
+                    </div>
+                `;
+            } else {
+                // NÃO APROVADO - SUGERIR CURSO
+                modalContent.innerHTML = `
+                    <span class="close" onclick="closeModal()">&times;</span>
+                    <div class="modal-denied">
+                        <div class="modal-icon">→</div>
+                        <h2>Próximo passo melhor</h2>
+                        <p class="modal-text">
+                            Entendemos que sua empresa ainda está em estágio de crescimento. 
+                            Não se preocupe! Temos a solução perfeita para você.
+                        </p>
+                        <p class="modal-text">
+                            <strong>Nossa recomendação:</strong> Comece com nosso 
+                            <strong><a href="curso.html" style="color: #f97316; text-decoration: none;">Curso ao Vivo (R$ 270)</a></strong> 
+                            para aprender a implementar tráfego pago por conta própria.
+                        </p>
+                        <p class="modal-text" style="font-size: 0.9rem;">
+                            Muitos alunos que começaram no curso depois escalaram seus negócios e 
+                            se tornaram clientes da agência. Não há pressa!
+                        </p>
+                        <button class="modal-button" onclick="window.location.href='curso.html'">Ver Curso</button>
+                        <button class="modal-button modal-button-secondary" onclick="closeModal()">Voltar</button>
+                    </div>
+                `;
+            }
+
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('resultModal');
+            modal.style.display = 'none';
+        }
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            const modal = document.getElementById('resultModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

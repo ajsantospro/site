@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-book: Lógica de Dados para Tráfego Pago</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul-principal: #1e3a5f;
+            --verde-dados: #10b981;
+            --cinza-light: #f8fafc;
+            --cinza-escuro: #334155;
+            --preto-texto: #0f172a;
+            --branco: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--preto-texto);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--branco);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            color: var(--azul-principal);
+            cursor: pointer;
+        }
+
+        nav a {
+            color: var(--cinza-escuro);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-left: 2rem;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--azul-principal) 0%, #2d5a8c 100%);
+            color: var(--branco);
+            padding: 4rem 2rem;
+        }
+
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 350px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        /* ===== SEÇÕES DE CONTEÚDO ===== */
+        .section {
+            padding: 4rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section:nth-child(even) {
+            background: var(--cinza-light);
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--azul-principal);
+        }
+
+        .pain-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .pain-item {
+            background: var(--branco);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #ef4444;
+        }
+
+        .pain-item h3 {
+            color: #dc2626;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .pain-item p {
+            font-size: 0.95rem;
+            color: var(--cinza-escuro);
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .benefit-item {
+            background: var(--branco);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--verde-dados);
+        }
+
+        .benefit-item h3 {
+            color: var(--verde-dados);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .benefit-item p {
+            font-size: 0.95rem;
+            color: var(--cinza-escuro);
+        }
+
+        .checklist {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .checklist li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1rem;
+            color: var(--cinza-escuro);
+        }
+
+        .checklist li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--verde-dados);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* ===== CTA SEÇÃO ===== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--azul-principal) 0%, #2d5a8c 100%);
+            color: var(--branco);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .cta-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--branco);
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .price-tag {
+            background: var(--verde-dados);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 1.5rem 0;
+        }
+
+        .price-tag .amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .price-tag .description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .main-cta-btn {
+            background: var(--verde-dados);
+            color: var(--branco);
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            margin-top: 1rem;
+        }
+
+        .main-cta-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        /* ===== ORDEM BUMP ===== */
+        .order-bump {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .order-bump h3 {
+            color: #d97706;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .order-bump p {
+            color: #92400e;
+            margin-bottom: 1rem;
+        }
+
+        .order-bump-price {
+            color: #d97706;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .order-bump-btn {
+            background: #f59e0b;
+            color: var(--branco);
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .order-bump-btn:hover {
+            background: #d97706;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .testimonial {
+            background: var(--branco);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-text {
+            color: var(--cinza-escuro);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--azul-principal);
+            font-size: 0.9rem;
+        }
+
+        /* ===== FAQ ===== */
+        .faq {
+            margin: 2rem 0;
+        }
+
+        .faq-item {
+            background: var(--branco);
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: var(--cinza-light);
+            color: var(--azul-principal);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #e2e8f0;
+        }
+
+        .faq-answer {
+            padding: 1.5rem;
+            color: var(--cinza-escuro);
+            display: none;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .toggle-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.active {
+            transform: rotate(180deg);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--preto-texto);
+            color: var(--branco);
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-image {
+                height: 250px;
+            }
+
+            .section h2 {
+                font-size: 1.6rem;
+            }
+
+            header {
+                padding: 0.8rem 1rem;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav a {
+                margin-left: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="window.location.href='index.html'">AJ SANTOS</div>
+            <nav>
+                <a href="index.html">← Voltar para Hub</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Cansado de queimar dinheiro em anúncios?</h1>
+                <p>
+                    Você investe R$ 1.000, gasta R$ 800 em ads e não sabe para onde foi. 
+                    Aprenda a "Lógica de Dados" que transforma anúncios em lucro real.
+                </p>
+                <p>
+                    <strong>Neste e-book você descobrirá:</strong>
+                </p>
+                <ul class="checklist">
+                    <li>Os 3 pilares de qualquer campanha rentável</li>
+                    <li>Como rastrear o ROI com precisão científica</li>
+                    <li>Estratégia de segmentação que converte 3-5x mais</li>
+                </ul>
+            </div>
+            <div class="hero-image">📊</div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: O PROBLEMA -->
+    <section class="section">
+        <h2>Você reconhece algum desses cenários?</h2>
+        <div class="pain-points">
+            <div class="pain-item">
+                <h3>❌ Falta de clareza</h3>
+                <p>Não sabe qual anúncio gera resultado. Tudo parece funcionar e nada funciona.</p>
+            </div>
+            <div class="pain-item">
+                <h3>❌ Gasto crescente</h3>
+                <p>CPM e CPC dispararam. Cada lead custa cada vez mais caro.</p>
+            </div>
+            <div class="pain-item">
+                <h3>❌ Dependência de agência</h3>
+                <p>Precisa sempre de alguém para "mexer" nas campanhas. Não tem autonomia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: A SOLUÇÃO -->
+    <section class="section">
+        <h2>A Solução: "Lógica de Dados"</h2>
+        <p>
+            Desenvolvemos um método que junta <strong>análise profunda + execução precisa</strong>. 
+            Não é mágica. É ciência. E você vai aprender agora mesmo.
+        </p>
+
+        <h3 style="margin-top: 2rem; margin-bottom: 1.5rem; color: var(--azul-principal);">
+            Dentro do E-book você encontra:
+        </h3>
+
+        <div class="benefits">
+            <div class="benefit-item">
+                <h3>📈 Capítulo 1: Os 3 Pilares</h3>
+                <p>A estrutura mental que qualquer campanha rentável deve ter. Descubra por que a maioria falha.</p>
+            </div>
+            <div class="benefit-item">
+                <h3>🔍 Capítulo 2: Rastreamento</h3>
+                <p>Configure o rastreamento correto e domine seus dados. Pixel, UTM, eventos — tudo explicado.</p>
+            </div>
+            <div class="benefit-item">
+                <h3>🎯 Capítulo 3: Segmentação</h3>
+                <p>Divida seu público e fale a linguagem certa para cada um. Aumento de conversão garantido.</p>
+            </div>
+            <div class="benefit-item">
+                <h3>💰 Capítulo 4: ROI Positivo</h3>
+                <p>Fórmulas simples (mas eficazes) para calcular ganho real. Saiba se está ganho ou perdendo dinheiro.</p>
+            </div>
+            <div class="benefit-item">
+                <h3>📊 Capítulo 5: Análise Prática</h3>
+                <p>5 cases reais de clientes que aplicaram o método e cresceram 3-5x em 6 meses.</p>
+            </div>
+            <div class="benefit-item">
+                <h3>🚀 Bônus: Templates</h3>
+                <p>Planilhas prontas, checklist de auditoria e guia de otimização contínua.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA PRINCIPAL + ORDER BUMP -->
+    <section class="cta-section">
+        <h2>Pronto para entender dados?</h2>
+        <p>
+            Invista R$ 60 agora e economize R$ 5.000+ em erros futuros. 
+            Clientes que leem este e-book ganham autonomia para gerir suas campanhas com inteligência.
+        </p>
+
+        <div class="price-tag">
+            <div class="amount">R$ 60</div>
+            <div class="description">Acesso imediato ao e-book completo + bônus</div>
+        </div>
+
+        <button class="main-cta-btn" onclick="handleCheckout('ebook', 60)">
+            Quero acesso ao E-book agora
+        </button>
+
+        <!-- ORDER BUMP -->
+        <div class="order-bump">
+            <h3>🎁 OFERTA ESPECIAL NA CHECAGEM</h3>
+            <p><strong>Ao finalizar a compra, você receberá uma oferta de ORDEM BUMP:</strong></p>
+            <p>
+                <strong>Planilha de Auditoria + Consultoria de 1h via zoom</strong> por apenas <strong>R$ 29</strong>
+                <br/>
+                (Valor normal: R$ 150)
+            </p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                ✓ Auditoria completa de sua conta de anúncios<br/>
+                ✓ Sessão 1-a-1 de 1 hora para esclarecer dúvidas<br/>
+                ✓ Plano de ação personalizado
+            </p>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section">
+        <h2>O que dizem quem aprendeu</h2>
+        <div class="testimonials">
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <div class="testimonial-text">
+                    "Comprei achando que era mais um e-book genérico. Para minha surpresa, cada capítulo abriu minha mente. 
+                    Apliquei e em 2 meses já tinha reduzido meu CAC em 40%."
+                </div>
+                <div class="testimonial-author">— Marina S., E-commerce</div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <div class="testimonial-text">
+                    "O método da 'Lógica de Dados' me ensinou a pensar diferente sobre anúncios. 
+                    Não é mais 'gastar dinheiro e rezar'. É ciência."
+                </div>
+                <div class="testimonial-author">— Carlos P., Agência Digital</div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <div class="testimonial-text">
+                    "Finalmente entendi por que algumas campanhas funcionam e outras não. 
+                    O e-book é direto, prático e com exemplos reais. Altamente recomendo."
+                </div>
+                <div class="testimonial-author">— Lucia T., Coach Online</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+        <h2>Dúvidas Frequentes</h2>
+        <div class="faq">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Como acesso o e-book após a compra?</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Imediatamente após a confirmação do pagamento, você receberá um email com o link de download 
+                    e acesso ao seu painel. Pode ler no navegador, baixar em PDF ou mobile.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>O e-book é só para iniciantes?</span>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="faq-answer">
+                    Não. Ele é estruturado do básico ao avançado. Iniciantes aprendem os fundamentos. 
+                    Quem já trabalha com anúncios encontra estratégias e otimizações novas.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Tenho garantia de dinheiro de volta?</span>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="faq-answer">
+                    Sim! 7 dias de garantia incondicional. Se não gostar, reembolsamos 100%. 
+                    Sem perguntas, sem complicação.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Qual é a diferença entre o e-book e o curso?</span>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="faq-answer">
+                    O e-book é teórico e prático — aprenda independentemente. O curso é ao vivo, 
+                    com suporte direto e comunidade. Se você prefere aprender sozinho, é o e-book. 
+                    Se quer acompanhamento, escolha o curso.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Posso usar o que aprendo para meus clientes?</span>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="faq-answer">
+                    Sim! O e-book é seu. Use para você, para seu negócio ou para ajudar clientes. 
+                    Não revenda ou distribua, mas aplicar livremente é permitido.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 AJ Santos. Todos os direitos reservados.</p>
+        <p>Dúvidas? <a href="mailto:contato@ajsantos.com.br" style="color: var(--verde-dados);">Envie um email</a></p>
+    </footer>
+
+    <script>
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('.toggle-icon');
+            answer.classList.toggle('active');
+            icon.classList.toggle('active');
+        }
+
+        function handleCheckout(product, price) {
+            // Integração com Hotmart/Kiwify/Eduzz
+            alert(`Redirecionando para checkout do ${product} (R$ ${price})...`);
+            // window.location.href = 'https://seu-link-hotmart-aqui';
+        }
+    </script>
+</body>
+</html>

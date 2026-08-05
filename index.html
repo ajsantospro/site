@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Professor do Tráfego - Hub de Soluções</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Paleta: Azul profundo, verde dados-driven, branco limpo, acentos dinâmicos */
+            --azul-principal: #1e3a5f;
+            --azul-claro: #2d5a8c;
+            --verde-dados: #10b981;
+            --verde-escuro: #059669;
+            --branco: #ffffff;
+            --cinza-light: #f8fafc;
+            --cinza-medio: #e2e8f0;
+            --cinza-escuro: #334155;
+            --preto-texto: #0f172a;
+            
+            /* Tipografia: Autoridade + Legibilidade */
+            --font-display: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: var(--preto-texto);
+            background: var(--branco);
+        }
+
+        /* ===== HEADER / NAVEGAÇÃO ===== */
+        header {
+            background: var(--branco);
+            border-bottom: 1px solid var(--cinza-medio);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--azul-principal) 0%, var(--verde-dados) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--preto-texto);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--azul-principal);
+        }
+
+        /* ===== DOBRA 1: HERO / PROMESSA CENTRAL ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--azul-principal) 0%, var(--azul-claro) 100%);
+            color: var(--branco);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-display);
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: var(--verde-dados);
+            color: var(--branco);
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .hero-cta:hover {
+            background: var(--verde-escuro);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        /* ===== DOBRA 2: SEGMENTAÇÃO (3 PILARES) ===== */
+        .segmentation {
+            padding: 5rem 2rem;
+            background: var(--cinza-light);
+        }
+
+        .segmentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 4rem;
+            color: var(--preto-texto);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--branco);
+            border-radius: 12px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+            border-color: var(--verde-dados);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .card:nth-child(1) .card-icon {
+            background: rgba(30, 58, 95, 0.1);
+            color: var(--azul-principal);
+        }
+
+        .card:nth-child(2) .card-icon {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--verde-dados);
+        }
+
+        .card:nth-child(3) .card-icon {
+            background: rgba(45, 90, 140, 0.1);
+            color: var(--azul-claro);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--preto-texto);
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: var(--cinza-escuro);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .card-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--verde-dados);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-price small {
+            font-size: 0.8rem;
+            color: var(--cinza-escuro);
+            font-weight: 400;
+            display: block;
+        }
+
+        .card-btn {
+            display: inline-block;
+            background: var(--azul-principal);
+            color: var(--branco);
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--azul-principal);
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
+
+        .card:nth-child(2) .card-btn {
+            background: var(--verde-dados);
+            border-color: var(--verde-dados);
+        }
+
+        .card-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-description {
+            font-size: 0.85rem;
+            color: var(--cinza-escuro);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        /* ===== DOBRA 3: AUTORIDADE E PROVA SOCIAL ===== */
+        .authority {
+            padding: 5rem 2rem;
+            background: var(--branco);
+        }
+
+        .authority-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .authority-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .authority-content h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--preto-texto);
+        }
+
+        .authority-content p {
+            font-size: 1rem;
+            color: var(--cinza-escuro);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat {
+            background: var(--cinza-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--verde-dados);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--verde-dados);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--cinza-escuro);
+            margin-top: 0.5rem;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .testimonial {
+            background: var(--cinza-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--azul-principal);
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--preto-texto);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--azul-principal);
+            font-size: 0.9rem;
+        }
+
+        .clients-logo {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin: 3rem 0;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .client-logo {
+            width: 120px;
+            height: 50px;
+            background: var(--cinza-medio);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--cinza-escuro);
+            font-size: 0.75rem;
+            text-align: center;
+            padding: 0.5rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--preto-texto);
+            color: var(--branco);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--verde-dados);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .authority-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 1rem;
+            }
+
+            .header-container {
+                gap: 1rem;
+            }
+        }
+
+        /* ===== ANIMAÇÕES SUTIS ===== */
+        @media (prefers-reduced-motion: no-preference) {
+            .card {
+                animation: slideUp 0.6s ease-out;
+            }
+
+            @keyframes slideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">AJ SANTOS</div>
+            <nav>
+                <a href="#segmentation">Soluções</a>
+                <a href="#authority">Resultados</a>
+                <a href="#footer">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- DOBRA 1: HERO -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>Transforme seu investimento em anúncios em lucro real</h1>
+            <p>Inteligência de dados aplicada ao tráfego pago. Escale seu negócio com precisão científica.</p>
+            <a href="#segmentation" class="hero-cta">Descubra sua solução</a>
+        </div>
+    </section>
+
+    <!-- DOBRA 2: SEGMENTAÇÃO (3 PILARES) -->
+    <section class="segmentation" id="segmentation">
+        <div class="segmentation-container">
+            <h2 class="section-title">Escolha seu caminho</h2>
+            
+            <div class="cards-grid">
+                <!-- CARD 1: APRENDER (E-BOOK) -->
+                <div class="card">
+                    <div class="card-icon">📚</div>
+                    <h3>Quero Aprender</h3>
+                    <p class="card-description">Fundamentos da "Lógica de Dados" aplicada ao tráfego pago</p>
+                    <p>Comece agora com nosso e-book completo. Descubra as estratégias que fizemos nossos clientes crescerem 3-5x em 6 meses.</p>
+                    <div class="card-price">
+                        R$ 60
+                        <small>acesso imediato</small>
+                    </div>
+                    <button class="card-btn" onclick="redirectTo('ebook')">Acessar E-book</button>
+                </div>
+
+                <!-- CARD 2: IMPLEMENTAR (CURSO) -->
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Quero Implementar</h3>
+                    <p class="card-description">Curso ao vivo com prática passo a passo</p>
+                    <p>Aprenda na prática. Nossas sessões ao vivo incluem estratégias atualizadas, análise de casos reais e suporte direto.</p>
+                    <div class="card-price">
+                        R$ 270
+                        <small>4 semanas de acesso</small>
+                    </div>
+                    <button class="card-btn" onclick="redirectTo('curso')">Inscrever-se no Curso</button>
+                </div>
+
+                <!-- CARD 3: DELEGAR (GESTÃO) -->
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Quero Delegar</h3>
+                    <p class="card-description">Gestão profissional de tráfego pago</p>
+                    <p>Deixe com a gente. Nossa agência gerencia sua campanha com estratégia, otimização contínua e relatórios mensais.</p>
+                    <div class="card-price">
+                        Desde R$ 1.000
+                        <small>por mês + performance</small>
+                    </div>
+                    <button class="card-btn" onclick="redirectTo('aplicacao')">Solicitar Consultoria</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOBRA 3: AUTORIDADE E PROVA SOCIAL -->
+    <section class="authority" id="authority">
+        <div class="authority-container">
+            <div class="authority-grid">
+                <!-- Esquerda: Conteúdo -->
+                <div class="authority-content">
+                    <h2>15 anos transformando dados em resultados</h2>
+                    <p>
+                        Somos especialistas em "Lógica de Dados" — uma metodologia que conecta análise profunda com execução precisa. 
+                        Nossos clientes não apenas gastam menos. Eles ganham mais.
+                    </p>
+
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number">+450%</div>
+                            <div class="stat-label">ROI médio em 6 meses</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">150+</div>
+                            <div class="stat-label">Clientes escalonados</div>
+                        </div>
+                    </div>
+
+                    <p><strong>Nossos clientes incluem:</strong></p>
+                </div>
+
+                <!-- Direita: Logos + Depoimentos -->
+                <div>
+                    <div class="clients-logo">
+                        <div class="client-logo">Logo 1</div>
+                        <div class="client-logo">Logo 2</div>
+                        <div class="client-logo">Logo 3</div>
+                        <div class="client-logo">Logo 4</div>
+                    </div>
+
+                    <div class="testimonials">
+                        <div class="testimonial">
+                            <div class="testimonial-text">
+                                "Antes gastávamos R$ 5k/mês com pouco resultado. Com a agência do AJ, em 3 meses já tínhamos 3x de retorno."
+                            </div>
+                            <div class="testimonial-author">— CEO, E-commerce (SP)</div>
+                        </div>
+                        <div class="testimonial">
+                            <div class="testimonial-text">
+                                "O método de análise de dados deles é absurdo. Entenderam nosso negócio melhor que a gente."
+                            </div>
+                            <div class="testimonial-author">— Fundador, SaaS (RJ)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 AJ Santos - O Professor do Tráfego. Todos os direitos reservados.</p>
+            <p>
+                Dúvidas? <a href="mailto:contato@ajsantos.com.br">Envie um email</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function redirectTo(path) {
+            const routes = {
+                'ebook': '/pages/ebook.html',
+                'curso': '/pages/curso.html',
+                'aplicacao': '/pages/aplicacao.html'
+            };
+            // Simulação - você irá implementar as rotas reais
+            alert(`Redirecionando para: ${routes[path] || '/'}`);
+            // window.location.href = routes[path];
+        }
+
+        // Smooth scroll para links de navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
